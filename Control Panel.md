@@ -1,5 +1,3 @@
-# Control Panel
-
 This section describes the S2 engine's control panel interface.
 
 ## General Notes

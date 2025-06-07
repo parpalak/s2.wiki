@@ -1,5 +1,3 @@
-# S2 Templates
-
 S2 templates contain the HTML markup for page layouts.
 All content added through the [control panel](Control-Panel) is stored in a database.
 When generating pages, the required data is retrieved from the database and inserted into the template.

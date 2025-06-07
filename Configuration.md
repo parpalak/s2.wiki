@@ -1,4 +1,5 @@
-# Configuration
+All the parameters specified during the engine installation are stored in the `config.php` file.
+Let’s consider the example of the `config.php` file and all possible parameters.
 
 ## config.php
 

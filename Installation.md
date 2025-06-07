@@ -1,5 +1,3 @@
-# Installing S2
-
 ## Server Requirements
 
 - **Web server**

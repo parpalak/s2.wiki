@@ -1,16 +1,14 @@
-# Language Packs
-
 S2 language packs contain nearly all the strings displayed in the browser (e.g., button labels, error messages).
 They also define localization parameters, such as date and time formats, decimal separators, etc.
 
-Language packs are located in the _lang/ folder and consist of directories
+Language packs are located in the `_lang/` folder and consist of directories
 with several PHP files containing string arrays.
 
 A language pack can be changed in the [control panel](Control-Panel#configuration).
 Usually, the language pack is chosen and adjusted (if needed)
 during the initial installation and setup of the engine for a particular site.
 
-Let’s examine a fragment of the file _lang/English/common.php:
+Let’s examine a fragment of the file `_lang/English/common.php`:
 
 ```php
 <?php

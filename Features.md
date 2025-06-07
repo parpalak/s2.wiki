@@ -1,5 +1,3 @@
-# Feature Overview
-
 S2’s primary goal is to separate website content from design,
 provide a user-friendly interface for content editing,
 and automatically generate navigation elements.

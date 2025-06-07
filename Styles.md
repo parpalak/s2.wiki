@@ -1,6 +1,6 @@
-# S2 Styles
-
 S2’s customizable styles make it easy to change your site’s appearance.
+
+## What is a Style?
 
 From a technical perspective, a style is a directory containing several files.
 It must be placed in the `_styles` directory,
