@@ -1,7 +1,7 @@
 All the parameters specified during the engine installation are stored in the `config.php` file.
 Let’s consider the example of the `config.php` file and all possible parameters.
 
-## config.php
+## About config.php
 
 This file is located in the same folder as other S2 files.
 It stores parameters specified during the engine installation.
@@ -171,17 +171,17 @@ This way they won't be overwritten during engine updates.
 
 ### Folder Configuration
 
-`define('S2_IMG_DIR', '_pictures');` - overrides the folder for uploading images and other files.
+`define('S2_IMG_DIR', '_pictures');` – overrides the folder for uploading images and other files.
 
 ### Forced Encryption in Control Panel
 
-`define('S2_FORCE_ADMIN_HTTPS', 1);` - enables forced switching to https protocol in the control panel.
+`define('S2_FORCE_ADMIN_HTTPS', 1);` – enables forced switching to https protocol in the control panel.
 This constant is automatically added during installation if the engine detects `https` support.
 Before manually adding this constant, make sure your hosting supports `https` protocol.
 
 ### Canonical URL
 
-`define('S2_CANONICAL_URL', 1);` - enables canonical URL generation that will be added to all pages.
+`define('S2_CANONICAL_URL', 1);` – enables canonical URL generation that will be added to all pages.
 This helps search engines distinguish the primary website from its mirrors.
 
 Use this setting if you:
@@ -191,7 +191,7 @@ Use this setting if you:
 
 ### Disabling Cache
 
-`define('S2_DISABLE_CACHE', 1);` - disables cache
+`define('S2_DISABLE_CACHE', 1);` – disables cache
 (writing configuration parameters and installed extensions to the `_cache` folder).
 This parameter was introduced to allow engine operation on unusual hosting
 where PHP can't get write permissions for the `_cache` folder.
@@ -199,14 +199,14 @@ Highly discouraged for use on normal hosting.
 
 ### Debugging
 
-`define('S2_DEBUG', 1);` - enables debug information output for errors
+`define('S2_DEBUG', 1);` – enables debug information output for errors
 and enables PHP notice output, as well as shows page generation time
 and database query count in the `<!-- s2_querytime -->` placeholder.
 
-`define('S2_DEBUG_VIEW', 1);` - enables a special template debugging mode with two key features:
+`define('S2_DEBUG_VIEW', 1);` – enables a special template debugging mode with two key features:
 1. Each template placeholder is outlined with a red border showing the placeholder's name
 2. Every used [view](Styles#html-page-generation-with-templates-and-views) is highlighted
 with a gray border containing a special button that displays the variables passed to that view
 
-`define('S2_SHOW_QUERIES', 1);` - enables output the list of executed SQL queries
+`define('S2_SHOW_QUERIES', 1);` – enables output the list of executed SQL queries
 in the `<!-- s2_debug -->` placeholder.

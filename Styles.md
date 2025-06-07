@@ -6,7 +6,7 @@ From a technical perspective, a style is a directory containing several files.
 It must be placed in the `_styles` directory,
 after which the style will be available for selection in the [control panel](Control-Panel#configuration).
 
-For example, let's examine the zeta style included in the S2 distribution.
+For example, let’s examine the zeta style included in the S2 distribution.
 It consists of the following files:
 
 ```

@@ -47,7 +47,7 @@ Files must be saved exclusively in UTF-8 encoding without BOM (byte order mark).
 
 As the name suggests, language packs are primarily intended for changing the interface language.
 They can also be used to customize the engine for a specific website.
-For example, if you want to replace "sections" with "categories", you would change the strings
+For example, if you want to replace “sections” with “categories”, you would change the strings
 `'In this section'` to `'In this category'`, `'Read in this section'` to `'Read in this category'`,
 and so on.
 It is recommended to edit a renamed copy of the language pack

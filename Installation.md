@@ -19,7 +19,7 @@ composer install # for local development and running tests
 composer install --no-dev -o # for production
 ```
 
-2. Upload the s2 directory contents to your server in the target website directory.
+2. Upload the `s2` directory contents to your server in the target website directory.
 3. Set write permissions (typically `chmod 0777`) for the `_cache` and `_pictures` folders.
    If issues arise, contact your hosting provider's support.
 4. Open your site's URL in a browser and follow the installation script instructions.
