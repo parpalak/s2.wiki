@@ -4,7 +4,7 @@ S2’s customizable styles make it easy to change your site’s appearance.
 
 From a technical perspective, a style is a directory containing several files.
 It must be placed in the `_styles` directory,
-after which the style will be available for selection in the [control panel](control_panel#configuration).
+after which the style will be available for selection in the [control panel](Control-Panel#configuration).
 
 For example, let's examine the zeta style included in the S2 distribution.
 It consists of the following files:
@@ -44,7 +44,7 @@ Regular CSS and JS files should be included using `addCss` и `addJs`.
 The example above also demonstrates how to integrate Google Analytics.
 
 CSS (and JS files added via addHeadJs) are inserted into the `<!-- s2_styles -->` placeholder,
-typically located in the `<head>` section of [templates](templates).
+typically located in the `<head>` section of [templates](Templates).
 Other JS files are inserted into the `<!-- s2_scripts -->` placeholder,
 usually placed at the end of the page body.
 

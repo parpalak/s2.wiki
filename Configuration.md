@@ -204,7 +204,7 @@ and database query count in the `<!-- s2_querytime -->` placeholder.
 
 `define('S2_DEBUG_VIEW', 1);` - enables a special template debugging mode with two key features:
 1. Each template placeholder is outlined with a red border showing the placeholder's name
-2. Every used [view](styles#html-page-generation-with-templates-and-views) is highlighted
+2. Every used [view](Styles#html-page-generation-with-templates-and-views) is highlighted
 with a gray border containing a special button that displays the variables passed to that view
 
 `define('S2_SHOW_QUERIES', 1);` - enables output the list of executed SQL queries

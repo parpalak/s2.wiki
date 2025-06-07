@@ -1,7 +1,7 @@
 # S2 Templates
 
 S2 templates contain the HTML markup for page layouts.
-All content added through the [control panel](control_panel) is stored in a database.
+All content added through the [control panel](Control-Panel) is stored in a database.
 When generating pages, the required data is retrieved from the database and inserted into the template.
 
 Technically, templates are regular PHP files.
@@ -10,7 +10,7 @@ Templates are included within the local scope of a method, so global variables m
 
 Important notes:
 - Including large code blocks in templates is not recommended
-- For extending functionality, use the dedicated [extensions](extensions) mechanism
+- For extending functionality, use the dedicated [extensions](Extensions) mechanism
 - Template files must be saved in UTF-8 encoding without BOM (Byte Order Mark) to ensure proper display of non-English characters
 
 ## Standard Templates
@@ -29,7 +29,7 @@ S2 uses this template lookup order:
 1. Current style's directory
 2. Core `_include/templates/` directory
 
-This allows [styles to override](styles#overriding-templates-and-views) default templates.
+This allows [styles to override](Styles#overriding-templates-and-views) default templates.
 
 Best practices:
 - Create custom styles instead of modifying core templates
@@ -104,7 +104,7 @@ Note that extensions can define any additional placeholders.
 Extension placeholders are not described here.
 
 ### Page Placeholders
-These placeholders correspond to the fields in the [control panel editor](control_panel#page-editor).
+These placeholders correspond to the fields in the [control panel editor](Control-Panel#page-editor).
 
 - `<!-- s2_title -->`
 Page title.
@@ -165,7 +165,7 @@ List of pages (up to 10) with the most comments in the past month.
 
 ### Other Placeholders
 - `<!-- s2_site_title -->`
-Site name. Can be changed in the [control panel under site settings](control_panel#configuration).
+Site name. Can be changed in the [control panel under site settings](Control-Panel#configuration).
 
 - `<!-- s2_styles -->`
 Place for linking styles and scripts (e.g., link tags for CSS files).

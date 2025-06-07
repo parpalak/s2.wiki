@@ -43,7 +43,7 @@ This prevents many obscure issues.
 ## Upgrading
 
 1. **Back up** all engine files and _the database_ to avoid data loss and enable rollbacks if needed.
-2. **Disable all extensions** in the [control panel](control_panel#extensions).
+2. **Disable all extensions** in the [control panel](Control-Panel#extensions).
 3. **Overwrite** old core and extension files with the new versions.
 4. **Update extensions** in the control panel.
 5. **Re-enable** all extensions.

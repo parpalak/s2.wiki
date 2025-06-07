@@ -14,7 +14,7 @@ S2 includes a flexible and secure comment system designed to handle validation, 
    If the comment is valid, it is passed to the `SpamDetectorInterface`. S2 includes a single implementation of this interface, which uses the Akismet service for spam detection.
 
    `SpamDetectorInterface` may return one of the following statuses:
-    - `disabled`: The spam detection service is not enabled (API key not configured in the [control panel](control_panel#configuration)).
+    - `disabled`: The spam detection service is not enabled (API key not configured in the [control panel](Control-Panel#configuration)).
     - `failed`: An error occurred while calling the service.
     - `ham`: The comment is classified as not spam.
     - `spam`: The comment is considered spam.
@@ -24,7 +24,7 @@ S2 includes a flexible and secure comment system designed to handle validation, 
 
 4. **Moderation Logic**  
    The engine supports optional manual moderation, controlled via the `S2_PREMODERATION` parameter,
-   which can be enabled in the [control panel](control_panel#configuration).
+   which can be enabled in the [control panel](Control-Panel#configuration).
 
    The moderation decision in `SpamDetectorReport::shouldGoToModeration()` is based on both
    the spam detection result and the moderation setting:

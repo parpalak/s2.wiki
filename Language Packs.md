@@ -6,7 +6,7 @@ They also define localization parameters, such as date and time formats, decimal
 Language packs are located in the _lang/ folder and consist of directories
 with several PHP files containing string arrays.
 
-A language pack can be changed in the [control panel](control_panel#configuration).
+A language pack can be changed in the [control panel](Control-Panel#configuration).
 Usually, the language pack is chosen and adjusted (if needed)
 during the initial installation and setup of the engine for a particular site.
 

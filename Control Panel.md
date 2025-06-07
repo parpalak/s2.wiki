@@ -11,7 +11,7 @@ There's also a handy shortcut for editing any page:
 simply append three hyphens (`---`) to the page's URL and navigate to the new address.
 
 The control panel contains several tabs. Before exploring them in detail,
-it's recommended to read about [S2's capabilities](features).
+it's recommended to read about [S2's capabilities](Features).
 That section explains the core concepts behind S2,
 while this documentation focuses on practical usage.
 
@@ -26,7 +26,7 @@ This tab allows you to:
 - Modify the website structure via drag-and-drop
 
 See also:  
-[Hierarchical website structure](features#hierarchical-website-structure)
+[Hierarchical website structure](Features#hierarchical-website-structure)
 
 ![Website Structure](images/site.png)
 
@@ -58,7 +58,7 @@ a pop-up window with the [image manager](#image-manager) appears.
 The selected image is inserted at the current cursor position in the text.
 
 The preview area next to the source text shows how it will appear on the website.
-The preview content is generated from the `site.php` [template](templates)
+The preview content is generated from the `site.php` [template](Templates)
 by replacing the `<!-- s2_title -->` and `<!-- s2_text -->` placeholders
 with the corresponding editor fields.
 
@@ -82,11 +82,11 @@ This icon is a link to the favorite pages list.
 Press Ctrl+S to save the page.
 
 See also:  
-[Hierarchical website structure](features#hierarchical-website-structure)  
-[SEO-friendly URLs](features#sef-clean-urls)  
-[Excerpts](features#rss-and-excerpts)  
-[Search engine meta tags](features#seo)  
-[Tags](features#tags)
+[Hierarchical website structure](Features#hierarchical-website-structure)  
+[SEO-friendly URLs](Features#sef-clean-urls)  
+[Excerpts](Features#rss-and-excerpts)  
+[Search engine meta tags](Features#seo)  
+[Tags](Features#tags)
 
 ![Page Editor](images/page.png)
 
@@ -113,7 +113,7 @@ This tab enables you to:
 - Permanently delete comments
 
 See also:  
-[Comments](features#comments)
+[Comments](Features#comments)
 
 ![Comments](images/comments.png)
 
@@ -141,7 +141,7 @@ Clicking the “PHP: ...” link opens a new window with detailed PHP configurat
 
 All parameters on this tab have detailed explanations.
 
-Available [styles](styles) and [language packs](language_packs) lists
+Available [styles](Styles) and [language packs](Language-Packs) lists
 are generated from the `_styles` and `_lang` directories.
 
 ![img.png](images/configuration.png)
@@ -153,13 +153,13 @@ This section allows you to:
 - Create new users
 - Manage user permissions (access levels are explained in the table header hints;
 “View secret data” refers to viewing commenter emails/IPs, site settings, etc.)
-- Specify usernames (displayable via the `<!-- s2_author -->` [placeholder](templates#placeholder-list))
+- Specify usernames (displayable via the `<!-- s2_author -->` [placeholder](Templates#placeholder-list))
 - Set user email addresses (receives comments if the “Moderator” permission is enabled)
 - Change user passwords
 - Delete users
 
 See also:  
-[User accounts](features#user-accounts)
+[User accounts](Features#user-accounts)
 
 ![User Accounts](images/users.png)
 
@@ -172,8 +172,8 @@ Warning: Uninstalling an extension typically permanently deletes its collected d
 After installing, disabling, or removing extensions that modify control panel functionality, you may need to reload the panel.
 
 See also:  
-[Extensions](extensions)  
-[Extension development](extensions/development)
+[Extensions](Extensions)  
+[Extension development](extensions/Extension-Development)
 
 ![Extensions](images/extensions.png)
 
