@@ -35,5 +35,4 @@ while additional functionality can be implemented via [extensions](Extensions).
 
 ### For developers
 
-- [Comments](comments_development)
-- [Extensions](extensions/development)
+[See readme](https://github.com/parpalak/s2)
