@@ -62,13 +62,13 @@ The S2’s simplified workflow regarding templates and views is as follows:
 3. **Generate HTML** for each component.
 
 **Step 1.** Each page has a designated template.
-Templates are PHP files that contain global HTML markup and placeholders (e.g., `<!-- s2_menu -->`),
+[Templates](Templates) are PHP files that contain global HTML markup and placeholders (e.g., `<!-- s2_menu -->`),
 which define where components should appear.
 Placeholders resemble HTML comments to prevent them from being visible if unresolved.
 
 **Step 2.** S2 fetches the necessary data for each component.
 
-**Step 3.** Views (also PHP files) generate HTML for specific page fragments (e.g., a menu or widget).
+**Step 3.** [Views](Views) (also PHP files) generate HTML for specific page fragments (e.g., a menu or widget).
 S2 passes the retrieved data to the corresponding view and uses the output to build the final page.
 Not every placeholder requires a view
 (e.g., `<!-- s2_site_title -->` is used for the `<title>` tag and contains no HTML).
