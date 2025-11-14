@@ -12,58 +12,84 @@ Example of `config.php` contents right after installation:
 ```php
 <?php
 
-$db_type = 'mysqli';
-$db_host = 'localhost';
-$db_name = 's2';
-$db_username = 'root';
-$db_password = '';
-$db_prefix = 'foo_';
-$p_connect = false;
-
-define('S2_BASE_URL', 'https://example.com');
-define('S2_PATH', '');
-define('S2_URL_PREFIX', '');
-
-$s2_cookie_name = 's2_cookie_209796818';
+return [
+    'database' => [
+        'type'      => 'mysql',
+        'host'      => 'localhost',
+        'name'      => 's2',
+        'user'      => 'root',
+        'password'  => '',
+        'prefix'    => 's2_',
+        'p_connect' => false,
+    ],
+    'http' => [
+        'base_url'   => 'https://example.com',
+        'base_path'  => '',
+        'url_prefix' => '',
+    ],
+    'options'  => [
+        'force_admin_https' => true,
+        'canonical_url'     => null,
+        'debug'             => 0,
+        'debug_view'        => 0,
+        'show_queries'      => 0,
+    ],
+    'cookies' => [
+        'name' => 's2_cookie_209796818',
+    ],
+];
 ```
 
 ## Database Connection
 
-Configured with the following variables:
+Configured in the `database` section:
 
 ```php
-$db_type = 'mysql';     // Database type (see below)
-$db_host = 'localhost'; // Host running the database server
-$db_name = 's2';        // Database name containing S2 tables
-$db_username = 'root';  // Database username
-$db_password = '';      // Database user password
-$db_prefix = 'foo_';    // S2 tables prefix
-$p_connect = false;
+
+'database' => [
+    'type'      => 'mysql',      // Database type (mysql, pgsql, or sqlite)
+    'host'      => 'localhost',  // Host running the database server
+    'name'      => 's2',         // Database name (or SQLite file path)
+    'user'      => 'root',       // Database username
+    'password'  => '',           // Database user password
+    'prefix'    => 'foo_',       // S2 tables prefix
+    'p_connect' => false,        // Persistent connections (rarely needed)
+],
 ```
 
-`$db_type` defines which database to connect to. Possible values:
-- `mysql` (Mysql and MariaDB);
+`type` defines which database to connect to. Possible values:
+- `mysql` (MySQL and MariaDB);
 - `pgsql` (PostgreSQL);
 - `sqlite` (SQLite).
 
 ## URL Setup
 
-During installation, the `S2_BASE_URL` parameter value is specified,
-containing the full site address without a trailing slash.
-`S2_PATH` contains the same address without protocol and domain.
+Configured in the `http` section:
 
+```php
+
+'http' => [
+    'base_url'   => 'https://example.com', // Full site address without trailing slash
+    'base_path'  => '',     // Same path without protocol and domain
+    'url_prefix' => '',     // URL prefix for routing (see below)
+],
+```
 If S2 is installed in the website root, parameter values should be:
 
 ```php
-define('S2_BASE_URL', 'https://example.com');
-define('S2_PATH', '');
+'http' => [
+    'base_url'   => 'https://example.com',
+    'base_path'  => '',
+],
 ```
 
-If S2 is installed in a folder, for example `subdir`, the values would be:
+If S2 is installed in a folder, for example `subdir`, the values would be:
 
 ```php
-define('S2_BASE_URL', 'https://example.com/subdir');
-define('S2_PATH', '/subdir');
+'http' => [
+    'base_url'   => 'https://example.com/subdir',
+    'base_path'  => '/subdir',
+],
 ```
 
 ## URL Redirection
@@ -74,7 +100,7 @@ To use clean URLs, you need to configure the web server to redirect requests to 
 
 The nginx web server can be configured like this:
 
-```nginx configuration
+```nginx
 server {
     listen       80;
     listen       [::]:80;
@@ -114,7 +140,7 @@ server {
 ### Apache
 
 If the web server is Apache with mod_rewrite enabled, redirection will work automatically
-thanks to the `.htaccess` file included in the distribution:
+thanks to the `.htaccess` file included in the distribution:
 
 ```apacheconf
 # BEGIN S2
@@ -138,75 +164,97 @@ RewriteRule . index.php [L]
 
 ### Redirection Configuration in the config.php
 
-For the S2 to generate links matching the URL scheme configured in the web server,
-the `S2_URL_PREFIX` constant is used.
-If redirection to index.php is configured (for example, using one of the methods above),
-then `S2_URL_PREFIX` should be empty, and links will have the shortest form:
+For the S2 to generate links matching the URL scheme configured in the web server, the `url_prefix` parameter is used.
+
+If redirection to index.php is configured (for example, using one of the methods above), then `url_prefix` should be empty, and links will have the shortest form:
 
 ```php
-define('S2_URL_PREFIX', '');             // https://example.com/section1/page1
+'http' => [
+    'url_prefix' => '',             // https://example.com/section1/page1
+],
 ```
-
-Other possible values for `S2_URL_PREFIX` and examples of resulting URLs:
+Other possible values for `url_prefix` and examples of resulting URLs:
 
 ```php
-// Works if index.php is configured as an index file for the root folder
-define('S2_URL_PREFIX', '/?');           // https://example.com/?/section1/page1
+'http' => [
+    // Works if index.php is configured as an index file for the root folder
+    'url_prefix' => '/?',           // https://example.com/?/section1/page1
 
-// Works in some Apache and Nginx configurations
-define('S2_URL_PREFIX', '/index.php');   // https://example.com/index.php/section1/page1
+    // Works in some Apache and Nginx configurations  
+    'url_prefix' => '/index.php',   // https://example.com/index.php/section1/page1
 
-// Should work everywhere
-define('S2_URL_PREFIX', '/index.php?');  // https://example.com/index.php?/section1/page1
+    // Should work everywhere
+    'url_prefix' => '/index.php?',  // https://example.com/index.php?/section1/page1
+],
 ```
 
-During installation, the above `S2_URL_PREFIX` values are checked and the first working one is selected.
+During installation, the above `url_prefix` values are checked and the first working one is selected.
 If you configure request redirection in the web server after installing the S2,
-you'll likely need to change `S2_URL_PREFIX` in the `config.php` file as well.
+you'll likely need to change `url_prefix` in the `config.php` file as well.
 
 ## Other Optional Parameters
 
-Definitions for these constants are best added to the `config.php` file.
-This way they won't be overwritten during engine updates.
+Additional configuration sections can be added to the `config.php` file.
 
-### Folder Configuration
+### File System Configuration
 
-`define('S2_IMG_DIR', '_pictures');` – overrides the folder for uploading images and other files.
+```php
+'files' => [
+    'cache_dir'          => null,  // Absolute path to cache directory
+    'image_dir'          => '_pictures',  // Overrides the folder for uploading images
+    'allowed_extensions' => 'gif bmp jpg jpeg png ico svg mp3 wav ogg flac mp4 avi flv mpg mpeg mkv zip 7z rar doc docx ppt pptx odt odp ods xlsx xls pdf txt rtf csv',
+    'log_dir'            => null,  // Directory for log files
+],
+```
 
-### Forced Encryption in Control Panel
+- `cache_dir` – specifies an absolute path to the cache directory. If not set, defaults to `_cache/` in the project root.
+- `image_dir` – overrides the folder for uploading images and other files.
+- `allowed_extensions` – space-separated whitelist of file extensions permitted for uploads to the server.
+- `log_dir` – defines a custom directory for log files. If not specified, logs will be written to the cache directory.
 
-`define('S2_FORCE_ADMIN_HTTPS', 1);` – enables forced switching to https protocol in the control panel.
-This constant is automatically added during installation if the engine detects `https` support.
-Before manually adding this constant, make sure your hosting supports `https` protocol.
+### Behaviour Flags
 
-### Canonical URL
+```php
+'options' => [
+    'force_admin_https' => true, // Enables forced switching to https in control panel
+    'canonical_url'     => 'https://example.com', // Enables canonical URL generation
+    'disable_cache'     => false, // Disables cache (not recommended)
+    'debug'             => false, // Enables debug information and generation time
+    'debug_view'        => false, // Enables template debugging mode
+    'show_queries'      => false, // Shows executed SQL queries
+],
+```
 
-`define('S2_CANONICAL_URL', 1);` – enables canonical URL generation that will be added to all pages.
-This helps search engines distinguish the primary website from its mirrors.
+**Detailed description:**
 
-Use this setting if you:
-- Haven't implemented HTTP to HTTPS redirects
-- Haven't set up WWW to non-WWW redirects (or vice versa)
-- Need to explicitly specify which URL version should be considered canonical
+- `force_admin_https` – enables forced switching to https protocol in the control panel. This setting is automatically added during installation if the engine detects `https` support. Before manually adding this, make sure your hosting supports `https` protocol.
+    
+- `canonical_url` – sets a prefix for canonical URLs and enables its generation on the content pages. This helps search engines distinguish the primary website from its mirrors. Use this setting if you haven't implemented HTTP to HTTPS redirects or WWW to non-WWW redirects (or vice versa).
+    
+- `disable_cache` – disables cache (writing configuration parameters and installed extensions to the cache folder). This parameter was introduced to allow engine operation on unusual hosting where PHP can't get write permissions. Highly discouraged for use on normal hosting due to performance considerations and lack of testing.
+    
+- `debug` – enables debug information output for errors and enables PHP notice output, as well as shows page generation time and database query count.
+    
+- `debug_view` – enables a special template debugging mode with two key features:
+    
+    1. Each template placeholder is outlined with a red border showing the placeholder's name
+        
+    2. Every used [view](Styles#html-page-generation-with-templates-and-views) is highlighted with a gray border containing a special button that displays the variables passed to that view
+        
+- `show_queries` – enables output the list of executed SQL queries in the `<!-- s2_debug -->` placeholder.
 
-### Disabling Cache
+### Redirect Helpers
 
-`define('S2_DISABLE_CACHE', 1);` – disables cache
-(writing configuration parameters and installed extensions to the `_cache` folder).
-This parameter was introduced to allow engine operation on unusual hosting
-where PHP can't get write permissions for the `_cache` folder.
-Highly discouraged for use on normal hosting.
+Use the `redirects` section to define permanent redirects (status code 301).
 
-### Debugging
+```php
 
-`define('S2_DEBUG', 1);` – enables debug information output for errors
-and enables PHP notice output, as well as shows page generation time
-and database query count in the `<!-- s2_querytime -->` placeholder.
+'redirects' => [
+    '#^/old-path$#' => '/new-path',
+    '#^/blog/(\d+)$#' => '/news/$1',
+],
+```
 
-`define('S2_DEBUG_VIEW', 1);` – enables a special template debugging mode with two key features:
-1. Each template placeholder is outlined with a red border showing the placeholder's name
-2. Every used [view](Styles#html-page-generation-with-templates-and-views) is highlighted
-with a gray border containing a special button that displays the variables passed to that view
+The format is the following: regular expression → target mappings. Redirects are checked when a non-existing page is requested before answering with a 404 error page. They are useful when the site structure is changed.
 
-`define('S2_SHOW_QUERIES', 1);` – enables output the list of executed SQL queries
-in the `<!-- s2_debug -->` placeholder.
+The format uses regular expression patterns (keys) mapped to their target URLs (values). These redirects are processed when a request is made for a non-existing page, before the engine returns a 404 error. This mechanism is particularly useful for preserving link equity and user experience after restructuring your site's URLs.
